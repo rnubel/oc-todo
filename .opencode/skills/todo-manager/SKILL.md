@@ -40,7 +40,6 @@ UPCOMING (<count>):
   - <Title> (due <date>)
   - <Title> (check-in in <N> days)
 CHECK-IN DUE (<count>):
-
   - <Title> | timescale: <timescale> | last-check-in: <YYYY-MM-DD or none>
 NO DATE (<count>):
   - <Title> | priority: <priority>
