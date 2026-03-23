@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Absolute path to this repo (so cron doesn't depend on CWD)
+REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
+TODAY=$(date +%Y-%m-%d)
+TITLE="${TODAY} todo review"
+
+cd "$REPO_DIR"
+
+# Find today's session ID, if one exists
+SESSION_ID=$(opencode session list --format json 2>/dev/null \
+  | jq -r --arg t "$TITLE" '.[] | select(.title == $t) | .id' \
+  | head -1 || true)
+
+PROMPT="Load the todo-manager skill and run a todo check."
+
+if [ -n "$SESSION_ID" ]; then
+  opencode run --session "$SESSION_ID" "$PROMPT"
+else
+  opencode run --title "$TITLE" "$PROMPT"
+fi
