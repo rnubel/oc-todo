@@ -40,12 +40,15 @@ UPCOMING (<count>):
   - <Title> (due <date>)
   - <Title> (check-in in <N> days)
 CHECK-IN DUE (<count>):
+
   - <Title> | timescale: <timescale> | last-check-in: <YYYY-MM-DD or none>
 NO DATE (<count>):
   - <Title> | priority: <priority>
 TOTAL OPEN: <count> items
 =====================================
 ```
+
+   Notes on UPCOMING format: dated items use `(due <date>)`; timescale items whose check-in is not yet due use `(check-in in <N> days)` where N = timescale threshold in days minus days since last-check-in.
 
 5. Do NOT modify `todos.md` unless the user explicitly asks you to add, complete, or update an item in this conversation.
 6. If asked to add, complete, or update a todo, edit `todos.md` following the schema below.
