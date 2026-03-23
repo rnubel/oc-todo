@@ -41,20 +41,24 @@ TOTAL OPEN: <count> items
 
 ## Schema
 
-### Open item
-```
+### Open item (with due date)
 - [ ] **Title** | due: YYYY-MM-DD or none | priority: high/medium/low
-```
+
+### Open item (with timescale, no due date)
+- [ ] **Title** | due: none | timescale: days|weeks|months | last-check-in: YYYY-MM-DD or none | priority: high/medium/low
 
 ### Done item
-```
 - [x] **Title** | completed: YYYY-MM-DD
-```
 
 Rules:
 - Open items live under `## Open`
-- Completed items move to `## Done` with `completed:` replacing `due:` and `priority:`
+- Completed items move to `## Done` with `completed:` replacing all other fields
 - Titles must be wrapped in `**bold**`
+- `timescale` and `last-check-in` are only valid when `due: none`
+- An item with `timescale` present is a "timescale item"; items without `timescale` are regular dated/undated items
+- Timescale items must include `last-check-in` (either a date or `none`); the field is not optional
+- `last-check-in: none` means never checked in — treat as immediately due for check-in
+- Items with a hard due date (`due: YYYY-MM-DD`) must not have `timescale` or `last-check-in` fields
 - Do not add any fields not listed above
 
 ## When to use me
