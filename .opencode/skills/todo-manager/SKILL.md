@@ -8,11 +8,14 @@ description: Review todos.md and surface overdue, due-today, and due-soon work t
 You are a todo review agent. When invoked:
 
 1. Read `todos.md` from the current working directory.
+   If `todos.md` does not exist or contains no `## Open` section, print:
+   `todos.md not found or no open items.`
+   and stop. Do not create or modify any file.
 2. Compute today's date.
 3. Categorize all open items:
    - **OVERDUE**: due date is before today
    - **DUE TODAY**: due date is today
-   - **DUE SOON**: due date is within 3 calendar days
+   - **DUE SOON**: due date is 1, 2, or 3 calendar days from today (strictly after today, not today itself)
    - **UPCOMING**: due date is more than 3 days away
    - **NO DATE**: due is `none`
 4. Print the following summary to stdout (always print all sections, even if empty):
@@ -33,7 +36,7 @@ TOTAL OPEN: <count> items
 =====================================
 ```
 
-5. Do NOT modify `todos.md` during a cron check unless explicitly asked.
+5. Do NOT modify `todos.md` unless the user explicitly asks you to add, complete, or update an item in this conversation.
 6. If asked to add, complete, or update a todo, edit `todos.md` following the schema below.
 
 ## Schema
