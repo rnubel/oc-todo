@@ -12,12 +12,20 @@ You are a todo review agent. When invoked:
    `todos.md not found or no open items.`
    and stop. Do not create or modify any file.
 2. Compute today's date.
-3. Categorize all open items:
-   - **OVERDUE**: due date is before today
-   - **DUE TODAY**: due date is today
-   - **DUE SOON**: due date is 1, 2, or 3 calendar days from today (strictly after today, not today itself)
-   - **UPCOMING**: due date is more than 3 days away
-   - **NO DATE**: due is `none`
+3. Categorize all open items. First, identify timescale items (those with a `timescale` field and `due: none`):
+
+   **Check-in due date for timescale items:**
+   - `timescale: days` → check-in due when today >= last-check-in + 1 day, or `last-check-in: none`
+   - `timescale: weeks` → check-in due when today >= last-check-in + 7 days, or `last-check-in: none`
+   - `timescale: months` → check-in due when today >= last-check-in + 30 days, or `last-check-in: none`
+
+   **Categories:**
+   - **OVERDUE**: due date is before today (dated items only)
+   - **DUE TODAY**: due date is today (dated items only)
+   - **DUE SOON**: due date is 1–3 calendar days from today (strictly after today, not today itself) (dated items only)
+   - **UPCOMING**: due date is more than 3 days away (dated items), OR timescale item whose check-in is not yet due
+   - **CHECK-IN DUE**: timescale item whose check-in is due (per logic above)
+   - **NO DATE**: `due: none` with no `timescale` field
 4. Print the following summary to stdout (always print all sections, even if empty):
 
 ```
