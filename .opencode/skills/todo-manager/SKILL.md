@@ -50,6 +50,7 @@ TOTAL OPEN: <count> items
    Notes on UPCOMING format: dated items use `(due <date>)`; timescale items whose check-in is not yet due use `(check-in in <N> days)` where N = timescale threshold in days minus days since last-check-in.
 
 5. Do NOT modify `todos.md` unless the user explicitly asks you to add, complete, or update an item in this conversation.
+   When editing `todos.md`, do not create git commits or attempt any git operations; saving the file locally is sufficient. `todos.md` may be listed in `.gitignore` and is intentionally managed outside of version control in some setups.
 6. If asked to add, complete, or update a todo, edit `todos.md` following the schema below.
    - When adding a timescale item, set `last-check-in: none` initially.
    - When the user reports progress on a timescale item (e.g. "I worked on X", "I made progress on X", "checked in on X") — distinct from asking to edit a field — update `todos.md` to set `last-check-in` to today's date (YYYY-MM-DD) on that item. If the title is ambiguous and matches multiple timescale items, ask the user to clarify before editing. Confirm with: `Updated last-check-in for "<Title>" to <today>.`
